@@ -45,7 +45,7 @@ public class Main {
             System.out.println(p.resumen());
             System.out.println(p.toLineaExportar());
 
-            //IVAN COMUNISTA  
+           
         }
         System.out.println("KDA partida 1: " + partida1.calcularKDA());
         System.out.println("KDA partida 2:" + partida2.calcularKDA());

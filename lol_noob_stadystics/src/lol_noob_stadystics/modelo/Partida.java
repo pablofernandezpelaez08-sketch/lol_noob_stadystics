@@ -109,6 +109,9 @@ public abstract class Partida implements Exportable {
 
     public void setKills(int kills) {
         this.kills = kills;
+        if (kills < 0){
+            throw new IllegalArgumentException("Las kills no pueden ser negativas");
+        }
     }
 
     public int getDeaths() {
@@ -129,7 +132,11 @@ public abstract class Partida implements Exportable {
     }
 
     public void setAssistants(int assistants) {
+        if(assistants < 0){
+            throw new IllegalArgumentException("Las asistencias no pueden ser negativas");
+        }
         this.assistants = assistants;
+        
     }
 
     @Override
