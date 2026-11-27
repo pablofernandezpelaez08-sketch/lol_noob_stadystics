@@ -12,6 +12,7 @@ import lol_noob_stadystics.modelo.Campeon;
 import lol_noob_stadystics.modelo.Partida;
 import lol_noob_stadystics.modelo.PartidaClasificatoria;
 import lol_noob_stadystics.modelo.PartidaNormal;
+import lol_noob_stadystics.persistencia.CampeonDAO;
 import lol_noob_stadystics.persistencia.ConexionBD;
 
 /**
@@ -24,7 +25,7 @@ public class Main {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        try {
+   /*     try {
             ConexionBD.conectar();
             System.out.println("Te has conectado correctamente a la base de datos");
         } catch (Exception e) {
@@ -50,15 +51,25 @@ public class Main {
         System.out.println("KDA partida 1: " + partida1.calcularKDA());
         System.out.println("KDA partida 2:" + partida2.calcularKDA());
 try {
-  Partida partida33 = new PartidaClasificatoria(PartidaClasificatoria.SOLOQ, 25, campeon, LocalDate.of(1950, 1, 20), 30, true, 12, 2, -9);  
+  Partida partida33 = new PartidaClasificatoria(PartidaClasificatoria.SOLOQ, 25, campeon, LocalDate.of(1950, 1, 20), 30, true, 12, 2, 9);  
     System.out.println("acaba de aceptar valores negativos");
 }catch (Exception e){
     System.out.println("Errorrrrrrrrrrr rorororororororor" + e.getMessage());
     
 }
     }
+*/
 
-
-    
+ // prueba insercion campeon
+ Campeon c = new Campeon("Garen", "Luchador", 52 );
+        System.out.println("Antes de insertir, su id es: " + c.getId());
+ CampeonDAO dao = new CampeonDAO();
+        try {
+            dao.insertar(c);
+            System.out.println("Su id despues de insertar es " + c.getId() );
+            
+        } catch (Exception e) {
+            System.out.println("No se ha podido establecer conexion correctamente" + e.getMessage());
+        }
 }
-
+}
