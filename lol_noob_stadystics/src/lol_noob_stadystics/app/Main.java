@@ -14,6 +14,7 @@ import lol_noob_stadystics.modelo.PartidaClasificatoria;
 import lol_noob_stadystics.modelo.PartidaNormal;
 import lol_noob_stadystics.persistencia.CampeonDAO;
 import lol_noob_stadystics.persistencia.ConexionBD;
+import lol_noob_stadystics.persistencia.PartidaDAO;
 
 /**
  *
@@ -25,7 +26,7 @@ public class Main {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-   /*     try {
+        /*     try {
             ConexionBD.conectar();
             System.out.println("Te has conectado correctamente a la base de datos");
         } catch (Exception e) {
@@ -58,9 +59,10 @@ try {
     
 }
     }
-*/
+         */
 
- // prueba insercion campeon
+        // prueba insercion campeon
+        /*
  Campeon c = new Campeon("Garen", "Luchador", 52 );
         System.out.println("Antes de insertir, su id es: " + c.getId());
  CampeonDAO dao = new CampeonDAO();
@@ -71,5 +73,21 @@ try {
         } catch (Exception e) {
             System.out.println("No se ha podido establecer conexion correctamente" + e.getMessage());
         }
-}
+         */
+        CampeonDAO campeonDAO = new CampeonDAO();
+        PartidaDAO partidaDAO = new PartidaDAO();
+        try {
+            Campeon viego = new Campeon("Viego ", " Asesino ", 1);
+            Partida partida1 = new PartidaClasificatoria(PartidaClasificatoria.SOLOQ, 25, viego, LocalDate.of(1950, 1, 20), 30, true, 12, 2, 9);
+            Partida partida3 = new PartidaNormal(PartidaNormal.MODO_BLIND, viego, LocalDate.of(2026, 11, 27), 65, false, 1, 0, 2);
+            partidaDAO.insertarPartida(partida1);
+            partidaDAO.insertarPartida(partida3);
+            System.out.println("Partida Normal ID: " + partida3.getId());
+            System.out.println("Partida Clasificatoria ID " + partida1.getId());
+
+        } catch (Exception e) {
+            System.out.println("No se ha podido establecer conexion con la base de datos " + e.getMessage());
+        }
+    }
+
 }

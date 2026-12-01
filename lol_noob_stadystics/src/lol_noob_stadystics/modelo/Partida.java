@@ -20,10 +20,10 @@ public abstract class Partida implements Exportable {
     private boolean victoria;
     private int kills;
     private int deaths;
-    private int assistants;
+    private int assists;
     //Constructor
 
-    public Partida(Campeon campeon, LocalDate fecha, int duracionMIN, boolean victoria, int kills, int deaths, int assistants) {
+    public Partida(Campeon campeon, LocalDate fecha, int duracionMIN, boolean victoria, int kills, int deaths, int assists) {
 
         this.setCampeon(campeon);
         this.setFecha(fecha);
@@ -31,7 +31,7 @@ public abstract class Partida implements Exportable {
         this.setVictoria(victoria);
         this.setKills(kills);
         this.setDeaths(deaths);
-        this.setAssistants(assistants);
+        this.setAssists(assists);
     }
 /** Texto común que reutilizan los resumen() de las subclases. */
 
@@ -39,7 +39,7 @@ public abstract class Partida implements Exportable {
 
         return String.format("%s %d/%d/%d | KDA %.2f | %s",
 
-                campeon.getNombre(), kills, deaths, assistants,
+                campeon.getNombre(), kills, deaths, assists,
 
                 calcularKDA(), victoria ? "Victoria" : "Derrota");
 
@@ -57,18 +57,18 @@ public abstract class Partida implements Exportable {
 
     public abstract String resumen();
 
-    public static double calcularKDA(int kills, int deaths, int assistants) {
+    public static double calcularKDA(int kills, int deaths, int assists) {
         if (deaths == 0) {
             deaths = 1;
 
         }
-        int KDA = (kills + assistants) / deaths;
+        int KDA = (kills + assists) / deaths;
         return KDA;
 
     }
 
     public double calcularKDA() {
-        return calcularKDA(this.kills, this.deaths, this.assistants);
+        return calcularKDA(this.kills, this.deaths, this.assists);
     }
 
     public Campeon getCampeon() {
@@ -127,15 +127,15 @@ public abstract class Partida implements Exportable {
         
     }
 
-    public int getAssistants() {
-        return assistants;
+    public int getAssists() {
+        return assists;
     }
 
-    public void setAssistants(int assistants) {
-        if(assistants < 0){
+    public void setAssists(int assists) {
+        if(assists < 0){
             throw new IllegalArgumentException("Las asistencias no pueden ser negativas");
         }
-        this.assistants = assistants;
+        this.assists = assists;
         
     }
 
@@ -144,6 +144,6 @@ public abstract class Partida implements Exportable {
         return "Partida{" + "id=" + id + " " + resumen() + '}';
     }
     protected String datosComunes(){
-        return id + ";" + getTipo() + ";" + campeon.getNombre() + ";" + kills + ";" + deaths + ";" + assistants + ";" + victoria + ";" + fecha;
+        return id + ";" + getTipo() + ";" + campeon.getNombre() + ";" + kills + ";" + deaths + ";" + assists + ";" + victoria + ";" + fecha;
     }
 }
