@@ -16,8 +16,8 @@ public class PartidaNormal extends Partida {
   public static final String MODO_BLIND = "BLIND";
     private String modo;
 
-    public PartidaNormal(String modo, Campeon campeon, LocalDate fecha, int duracionMIN, boolean victoria, int kills, int deaths, int assistants) {
-        super(campeon, fecha, duracionMIN, victoria, kills, deaths, assistants);
+    public PartidaNormal(String modo, Campeon campeon, LocalDate fecha, int duracionMIN, boolean victoria, int kills, int deaths, int assists) {
+        super(campeon, fecha, duracionMIN, victoria, kills, deaths, assists);
         this.modo = modo;
         
     }

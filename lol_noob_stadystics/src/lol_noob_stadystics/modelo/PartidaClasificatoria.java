@@ -18,8 +18,8 @@ public class PartidaClasificatoria extends Partida {
     private String cola; 
     private int lpCambio;
 
-    public PartidaClasificatoria(String cola, int lpCambio, Campeon campeon, LocalDate fecha, int duracionMIN, boolean victoria, int kills, int deaths, int assistants) {
-        super(campeon, fecha, duracionMIN, victoria, kills, deaths, assistants);
+    public PartidaClasificatoria(String cola, int lpCambio, Campeon campeon, LocalDate fecha, int duracionMIN, boolean victoria, int kills, int deaths, int assists) {
+        super(campeon, fecha, duracionMIN, victoria, kills, deaths, assists);
         this.setCola(cola);
         this.lpCambio = lpCambio;
     }
