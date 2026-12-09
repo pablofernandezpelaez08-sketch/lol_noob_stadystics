@@ -75,7 +75,7 @@ public class CampeonDAO {
           PreparedStatement comandoSQL = conexion.prepareStatement(cadenaSQL);
           comandoSQL.setInt(1, id);
            ResultSet resultado = comandoSQL.executeQuery();
-           System.out.println("informacion de campeon detectada");
+           System.out.println("informacion de campeon detectada ");
            if(resultado.next()){
                 String nombre = resultado.getString("nombre");
                 String rol = resultado.getString("rol");

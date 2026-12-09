@@ -78,16 +78,29 @@ try {
         PartidaDAO partidaDAO = new PartidaDAO();
         try {
             Campeon viego = new Campeon("Viego ", " Asesino ", 1);
-            Partida partida1 = new PartidaClasificatoria(PartidaClasificatoria.SOLOQ, 25, viego, LocalDate.of(1950, 1, 20), 30, true, 12, 2, 9);
-            Partida partida3 = new PartidaNormal(PartidaNormal.MODO_BLIND, viego, LocalDate.of(2026, 11, 27), 65, false, 1, 0, 2);
-            partidaDAO.insertarPartida(partida1);
-            partidaDAO.insertarPartida(partida3);
-            System.out.println("Partida Normal ID: " + partida3.getId());
-            System.out.println("Partida Clasificatoria ID " + partida1.getId());
-
-        } catch (Exception e) {
-            System.out.println("No se ha podido establecer conexion con la base de datos " + e.getMessage());
+            Partida partidaRanked= new PartidaClasificatoria(PartidaClasificatoria.SOLOQ, 52, viego, LocalDate.of(2020, 3, 20), 65, true, 12, 5, 9);
+            //Partida partidaClassic = new PartidaNormal(PartidaNormal.MODO_BLIND, viego, LocalDate.of(2026, 11, 27), 65, false, 1, 0, 2);
+            partidaDAO.insertarPartida(partidaRanked);
+            int id = partidaRanked.getId();
+            System.out.println("antes de actualizar " + partidaDAO.buscar(id).resumen());
+            
+            partidaRanked.setDeaths(45);
+            partidaRanked.setAssists(19);
+            partidaRanked.setKills(2);
+            boolean ok = partidaDAO.actualizar(partidaRanked);
+            System.out.println("actualizado? " + ok);
+            System.out.println("despues de actualizar " + partidaDAO.buscar(id).resumen());
+        } catch (Exception e){
+            System.out.println("La tostadora se ha quemado"+ e.getMessage());
+            
+            
+            
+        
+          
+            
         }
+        
     }
+    
 
 }
