@@ -94,5 +94,24 @@ public class CampeonDAO {
        }
         return null;
     }
+public boolean eliminar(int id){
+    String cadenaSQL = "DELETE FROM campeon WHERE id = ?";
+    boolean eliminado = false;
+    try {
+         Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement comandoSQL = conexionBD.prepareStatement(cadenaSQL);
+            comandoSQL.setInt(1,id);
+            eliminado = comandoSQL.executeUpdate() > 0;
+            
 
+
+
+
+
+
+    } catch (Exception e) {
+        System.out.println("Se ha quemado la base de datos" + e.getMessage());
+    }
+    return eliminado;
+}
 }

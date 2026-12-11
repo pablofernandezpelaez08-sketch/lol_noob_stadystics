@@ -7,7 +7,9 @@ package lol_noob_stadystics.app;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import lol_noob_stadystics.modelo.Campeon;
 import lol_noob_stadystics.modelo.Partida;
 import lol_noob_stadystics.modelo.PartidaClasificatoria;
@@ -74,9 +76,9 @@ try {
             System.out.println("No se ha podido establecer conexion correctamente" + e.getMessage());
         }
          */
-        CampeonDAO campeonDAO = new CampeonDAO();
-        PartidaDAO partidaDAO = new PartidaDAO();
-        try {
+      // CampeonDAO campeonDAO = new CampeonDAO();
+        //PartidaDAO partidaDAO = new PartidaDAO();
+        /*try {
             Campeon viego = new Campeon("Viego ", " Asesino ", 1);
             Partida partidaRanked= new PartidaClasificatoria(PartidaClasificatoria.SOLOQ, 52, viego, LocalDate.of(2020, 3, 20), 65, true, 12, 5, 9);
             //Partida partidaClassic = new PartidaNormal(PartidaNormal.MODO_BLIND, viego, LocalDate.of(2026, 11, 27), 65, false, 1, 0, 2);
@@ -95,12 +97,132 @@ try {
             
             
             
+            
         
           
             
+        }*/
+       // Ajusta los imports/paquete a los de tu proyecto (modelo, persistencia...)
+// import modelo.*;
+// import persistencia.*;
+
+
+        CampeonDAO campeonDAO = new CampeonDAO();
+        PartidaDAO partidaDAO = new PartidaDAO();
+
+        try {
+            // ---------- 1. ARRANQUE: cargar la BD en memoria ----------
+            // List -> orden y recorrido de partidas. Map -> acceso rapido al campeon por nombre.
+            List<Partida> partidas = partidaDAO.listarTodos();
+            Map<String, Campeon> campeones = new HashMap<>();
+            for (Campeon c : campeonDAO.listarTodos()) {
+                campeones.put(clave(c.getNombre()), c);
+            }
+            System.out.println("== ARRANQUE ==");
+            System.out.println("Partidas en BD: " + partidas.size()
+                    + " | Campeones en BD: " + campeones.size());
+            for (Partida p : partidas) {
+                System.out.println("  " + p.resumen());
+            }
+
+            // ---------- 2. GUARDAR 3 PARTIDAS (ambos tipos) ----------
+            System.out.println("\n== GUARDAR ==");
+            // Sin espacios sobrantes en nombre/rol, o buscar("viego") no encontrara nada.
+            Campeon viego = obtenerCampeon(campeones, "Viego", "Asesino", 1);
+            Campeon ahri = obtenerCampeon(campeones, "Ahri", "Mago", 2);
+
+            Partida ranked1 = new PartidaClasificatoria(PartidaClasificatoria.SOLOQ, 52, viego,
+                    LocalDate.of(2026, 3, 20), 65, true, 12, 5, 9);
+            Partida normal1 = new PartidaNormal(PartidaNormal.MODO_BLIND, viego,
+                    LocalDate.of(2026, 11, 27), 30, false, 1, 3, 2);
+            Partida ranked2 = new PartidaClasificatoria(PartidaClasificatoria.SOLOQ, -18, ahri,
+                    LocalDate.of(2026, 12, 1), 38, false, 4, 7, 6);
+
+            System.out.println("id campeon antes (ahri): " + ahri.getId());
+            for (Partida p : new Partida[]{ranked1, normal1, ranked2}) {
+                System.out.println("id antes de insertar: " + p.getId());
+                partidaDAO.insertarPartida(p);
+                System.out.println("id despues de insertar: " + p.getId());
+                partidas.add(p); // mantener la List en memoria sincronizada con la BD
+            }
+
+            // ---------- 3. LISTAR (polimorfismo, sin instanceof) ----------
+            System.out.println("\n== LISTAR ==");
+            for (Partida p : partidaDAO.listarTodos()) {
+                System.out.println("  " + p.resumen());
+            }
+
+            // ---------- 4. BUSCAR por las tres vias ----------
+            System.out.println("\n== BUSCAR ==");
+            int id = ranked1.getId();
+            Partida porId = partidaDAO.buscar(id);
+            System.out.println("buscar(id=" + id + "): " + (porId != null ? porId.resumen() : "null"));
+
+            Partida inexistente = partidaDAO.buscar(-1);
+            System.out.println("buscar(id=-1): " + (inexistente == null ? "null (correcto)" : inexistente.resumen()));
+
+            System.out.println("buscar(\"viego\"):");
+            for (Partida p : partidaDAO.buscar("viego")) {
+                System.out.println("  " + p.resumen());
+            }
+            System.out.println("buscar(\"VIEGO\") (debe dar lo mismo): "
+                    + partidaDAO.buscar("VIEGO").size() + " resultados");
+
+            System.out.println("buscar(kda 1.0 - 5.0):");
+            for (Partida p : partidaDAO.buscar(1.0, 5.0)) {
+                System.out.println("  " + p.resumen());
+            }
+
+            // ---------- 5. MODIFICAR una ----------
+            System.out.println("\n== MODIFICAR ==");
+            System.out.println("antes:   " + partidaDAO.buscar(id).resumen());
+            ranked1.setKills(2);
+            ranked1.setDeaths(45);
+            ranked1.setAssists(19);
+            boolean actualizada = partidaDAO.actualizar(ranked1);
+            System.out.println("actualizada? " + actualizada);
+            System.out.println("despues: " + partidaDAO.buscar(id).resumen());
+
+            // ---------- 6. BORRAR otra ----------
+            System.out.println("\n== BORRAR ==");
+            boolean borrada = partidaDAO.eliminar(ranked2.getId());
+            System.out.println("eliminar(id=" + ranked2.getId() + "): " + borrada);
+            System.out.println("eliminar(id=-1): " + partidaDAO.eliminar(-1) + " (debe ser false)");
+            partidas.remove(ranked2);
+
+            // ---------- 7. ESTADO FINAL ----------
+            System.out.println("\n== ESTADO FINAL EN BD ==");
+            for (Partida p : partidaDAO.listarTodos()) {
+                System.out.println("  " + p.resumen());
+            }
+            System.out.println("\nEjecuta el programa otra vez: las partidas del arranque deben seguir ahi.");
+
+        } catch (Exception e) {
+            System.out.println("La tostadora se ha quemado: " + e.getMessage());
+            e.printStackTrace();
         }
-        
     }
+
+    /** Clave normalizada para el Map: sin espacios y sin mayusculas. */
+    private static String clave(String nombre) {
+        return nombre.trim().toLowerCase();
+    }
+
+    /**
+     * Reutiliza el campeon si ya existe en el Map (cargado de la BD);
+     * si no, lo crea con id 0. PartidaDAO lo guardara antes de la partida.
+     */
+    private static Campeon obtenerCampeon(Map<String, Campeon> campeones,
+                                          String nombre, String rol, int valor) {
+        Campeon c = campeones.get(clave(nombre));
+        if (c == null) {
+            c = new Campeon(nombre, rol, valor);
+            campeones.put(clave(nombre), c);
+        }
+        return c;
+    }
+} 
+    
     
 
-}
+
