@@ -17,6 +17,7 @@ import lol_noob_stadystics.modelo.PartidaNormal;
 import lol_noob_stadystics.persistencia.CampeonDAO;
 import lol_noob_stadystics.persistencia.ConexionBD;
 import lol_noob_stadystics.persistencia.PartidaDAO;
+import ui.MenuPrincipal;
 
 /**
  *
@@ -107,7 +108,7 @@ try {
 // import persistencia.*;
 
 
-        CampeonDAO campeonDAO = new CampeonDAO();
+      /*  CampeonDAO campeonDAO = new CampeonDAO();
         PartidaDAO partidaDAO = new PartidaDAO();
 
         try {
@@ -201,25 +202,30 @@ try {
             System.out.println("La tostadora se ha quemado: " + e.getMessage());
             e.printStackTrace();
         }
-    }
+    }/*
 
-    /** Clave normalizada para el Map: sin espacios y sin mayusculas. */
-    private static String clave(String nombre) {
-        return nombre.trim().toLowerCase();
+    /* Clave normalizada para el Map: sin espacios y sin mayusculas. */
+   /* private static String clave(String nombre) {
+       /* return nombre.trim().toLowerCase();
     }
 
     /**
      * Reutiliza el campeon si ya existe en el Map (cargado de la BD);
      * si no, lo crea con id 0. PartidaDAO lo guardara antes de la partida.
      */
-    private static Campeon obtenerCampeon(Map<String, Campeon> campeones,
+    /*private static Campeon obtenerCampeon(Map<String, Campeon> campeones,
                                           String nombre, String rol, int valor) {
         Campeon c = campeones.get(clave(nombre));
         if (c == null) {
             c = new Campeon(nombre, rol, valor);
             campeones.put(clave(nombre), c);
         }
-        return c;
+        return c;*/
+    MenuPrincipal menu = new MenuPrincipal();
+
+menu.iniciar();
+
+    
     }
 } 
     

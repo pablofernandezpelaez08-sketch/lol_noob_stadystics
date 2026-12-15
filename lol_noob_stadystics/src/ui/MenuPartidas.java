@@ -25,6 +25,9 @@ import lol_noob_stadystics.persistencia.PartidaDAO;
  */
 //-----------Menu Principal-------------//
 public class MenuPartidas {
+
+    public MenuPartidas(Scanner sc) {
+    }
      private final PartidaDAO partidaDAO = new PartidaDAO();
     private final CampeonDAO campeonDAO = new CampeonDAO();
     private final Scanner teclado = new Scanner(System.in);
@@ -156,7 +159,7 @@ public void buscarPorCampeon(){
         System.out.println("Nombre del campeon: ");
         String nombre = teclado.nextLine().trim();
         List<Partida> lista = partidaDAO.buscar(nombre);
-        mostrarlista(lista, "no hay partidas de " + nombre + ".");
+        mostrarLista(lista, "no hay partidas de " + nombre + ".");
         
         
     }catch(Exception e){
@@ -295,9 +298,23 @@ private LocalDate leerFecha(String mensaje){
     
 }
 
-    private void mostrarlista(List<Partida> lista, String string) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+    private void mostrarLista(List<Partida> partidas) {
+
+if (partidas.isEmpty()) {
+
+System.out.println("No se ha encontrado ninguna partida");
+
+return;
+
+}
+
+for (Partida p : partidas) {
+
+System.out.println(p);
+
+}
+
+}
 
     private void PartidaClasificatoria(String cola, int lpCambio, Campeon campeon, LocalDate fecha, int kills, int deaths, int assists, int assists1) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody

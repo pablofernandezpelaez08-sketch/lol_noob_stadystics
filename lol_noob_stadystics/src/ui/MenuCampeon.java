@@ -16,6 +16,9 @@ import lol_noob_stadystics.persistencia.CampeonDAO;
  * @author Usuario
  */
 public class MenuCampeon {
+
+    public MenuCampeon(Scanner sc) {
+    }
     private final CampeonDAO campeonDAO = new CampeonDAO();
 private final Scanner teclado = new Scanner(System.in);
 
